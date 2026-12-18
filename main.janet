@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "lua" "treesitter")
-(semantic/register-provider "lua" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 
 (major-mode/define "lua-mode"
@@ -16,8 +14,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "lua" {:command "stylua" :args @["-"]})
 
 # ── Test detection (busted `it(...)`) & run-gutter ───────────────────────────
 
@@ -61,7 +57,7 @@
 
 (command/define "lua-doctor"
   (fn [&]
-    (def tools ["lua" "luajit" "lua-language-server" "stylua" "luacheck" "busted"])
+    (def tools ["lua" "luajit" "luacheck" "busted"])
     (def parts @[])
     (each t tools
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
@@ -72,3 +68,5 @@
 (keymap/set "g t" "lsp-type-definition" :lua-mode)
 (keymap/set "space c t" "lua-run-test-at-cursor" :lua-mode)
 (keymap/set "space c r" "lua-run-current-file" :lua-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))

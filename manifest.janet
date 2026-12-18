@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["lua"]
    :extensions {"lua" ["lua"]}
-   :lsp {"lua" {:markers [".luarc.json" ".luarc.jsonc" ".stylua.toml" "stylua.toml"] :single-file true}}
    :toolchain {:id "lua.toolchain"
                :language "lua"
                :detect [".luarc.json" ".luarc.jsonc" ".busted" "rockspec"]
